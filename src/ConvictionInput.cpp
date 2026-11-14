@@ -1,7 +1,7 @@
 // ConvictionInput - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
 //
 // Mouse and pad camera input. Retail 1.04 only, every site anchor-checked (a mismatch turns off that
-// feature alone); all left to Fusion Fix when it is installed.
+// feature alone); all left to another installed mod that does them (scc::DoneByOther).
 //
 //   RawInput         Relative mouse motion from WM_INPUT (RegisterRawInputDevices on the game
 //                    window, subclassed from the game thread), so no motion is lost between the
@@ -263,8 +263,8 @@ void Install() {
         Log("Not retail 1.04: nothing installed");
         return;
     }
-    if (scc::FusionFixPresent()) {
-        Log("Fusion Fix is installed: left to it, nothing installed");
+    if (const char* other = scc::DoneByOther(scc::Job::Input)) {
+        Log("%s does this: left to it, nothing installed", other);
         return;
     }
     scc::PatchLock lock;
