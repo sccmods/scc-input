@@ -13,7 +13,6 @@ da=STYRING
 ru=УПРАВЛЕНИЕ
 uk=КЕРУВАННЯ
 zh=输入
-ar=الإدخال
 
 en=Raw mouse input, no mouse acceleration or smoothing, and the pad camera speed.
 fr=Entrée souris brute, sans accélération ni lissage, et vitesse de caméra à la manette.
@@ -27,7 +26,6 @@ da=Rå museinput, ingen museacceleration eller -udjævning, og controllerens kam
 ru=Прямой ввод мыши без ускорения и сглаживания, а также скорость камеры на геймпаде.
 uk=Пряме введення миші без прискорення й згладжування, а також швидкість камери з геймпада.
 zh=原始鼠标输入，无鼠标加速或平滑，以及手柄镜头速度。
-ar=إدخال خام للفأرة بلا تسارع أو تنعيم، وسرعة كاميرا ذراع التحكم.
 
 en=ENABLE
 fr=ACTIVER
@@ -41,7 +39,6 @@ da=AKTIVÉR
 ru=ВКЛЮЧИТЬ
 uk=УВІМКНУТИ
 zh=启用
-ar=تفعيل
 
 en=Turns this mod's effect on.
 fr=Active l'effet de ce mod.
@@ -55,7 +52,6 @@ da=Slår moddens effekt til.
 ru=Включает эффект этого мода.
 uk=Вмикає дію цього моду.
 zh=开启此模组的效果。
-ar=يشغل تأثير هذا التعديل.
 
 en=RAW MOUSE INPUT
 fr=ENTRÉE SOURIS BRUTE
@@ -69,7 +65,6 @@ da=RÅ MUSEINPUT
 ru=ПРЯМОЙ ВВОД МЫШИ
 uk=ПРЯМЕ ВВЕДЕННЯ МИШІ
 zh=原始鼠标输入
-ar=إدخال فأرة خام
 
 en=Mouse look reads the mouse directly, nothing lost.
 fr=La visée lit la souris directement, sans perte.
@@ -83,7 +78,6 @@ da=Kamerastyring med musen læser musen direkte, intet går tabt.
 ru=Обзор мышью читает мышь напрямую, без потерь.
 uk=Огляд мишею зчитує мишу напряму, без втрат.
 zh=鼠标视角直接读取鼠标输入，不丢失任何移动。
-ar=النظر بالفأرة يقرأ الفأرة مباشرة دون فقد.
 
 en=NO MOUSE DECELERATION
 fr=SANS DÉCÉLÉRATION SOURIS
@@ -97,7 +91,6 @@ da=INGEN MUSEDEACCELERATION
 ru=БЕЗ ЗАМЕДЛЕНИЯ МЫШИ
 uk=БЕЗ СПОВІЛЬНЕННЯ МИШІ
 zh=关闭鼠标减速
-ar=بلا تباطؤ للفأرة
 
 en=Fast mouse moves turn as far as slow ones.
 fr=Un mouvement rapide de la souris tourne autant qu'un mouvement lent.
@@ -111,7 +104,6 @@ da=Hurtige musebevægelser drejer lige så langt som langsomme.
 ru=Быстрое движение мыши поворачивает так же далеко, как медленное.
 uk=Швидкі рухи миші повертають так само далеко, як повільні.
 zh=快速移动鼠标与慢速移动的转动幅度相同。
-ar=تدير حركات الفأرة السريعة الكاميرا بقدر البطيئة.
 
 en=MOUSE SMOOTHING
 fr=LISSAGE SOURIS
@@ -125,7 +117,6 @@ da=MUSEUDJÆVNING
 ru=СГЛАЖИВАНИЕ МЫШИ
 uk=ЗГЛАДЖУВАННЯ МИШІ
 zh=鼠标平滑
-ar=تنعيم الفأرة
 
 en=Averages mouse look over 4 frames. Off feels direct.
 fr=Moyenne la visée sur 4 images. Désactivé, c'est plus direct.
@@ -139,7 +130,6 @@ da=Udjævner kamerastyringen med musen over 4 billeder. Fra føles direkte.
 ru=Усредняет обзор мышью по 4 кадрам. Без него отклик прямее.
 uk=Усереднює рух миші за 4 кадри. Без нього відгук пряміший.
 zh=对 4 帧的鼠标视角取平均。关闭时手感更直接。
-ar=يحسب متوسط حركة الفأرة على 4 إطارات. الإيقاف يعطي إحساسا مباشرا.
 
 en=PAD CAMERA SPEED
 fr=VITESSE CAMÉRA MANETTE
@@ -153,7 +143,6 @@ da=CONTROLLER-KAMERAFART
 ru=СКОРОСТЬ КАМЕРЫ ГЕЙМПАДА
 uk=ШВИДКІСТЬ КАМЕРИ ГЕЙМПАДА
 zh=手柄镜头速度
-ar=سرعة كاميرا الذراع
 
 en=How fast the pad turns the camera. 1 = game speed.
 fr=Vitesse de rotation de la caméra à la manette. 1 = vitesse du jeu.
@@ -167,4 +156,3 @@ da=Hvor hurtigt controlleren drejer kameraet. 1 = spillets hastighed.
 ru=Как быстро геймпад поворачивает камеру. 1 = как в игре.
 uk=Як швидко геймпад повертає камеру. 1 = як у грі.
 zh=手柄转动镜头的速度。1 = 游戏原速。
-ar=سرعة تدوير ذراع التحكم للكاميرا. 1 = سرعة اللعبة.
