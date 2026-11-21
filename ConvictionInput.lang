@@ -1,0 +1,158 @@
+# ConvictionInput: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=INPUT
+fr=COMMANDES
+it=COMANDI
+de=EINGABE
+es=CONTROLES
+nb=INNDATA
+nl=INVOER
+sv=INMATNING
+da=STYRING
+ru=УПРАВЛЕНИЕ
+uk=КЕРУВАННЯ
+zh=输入
+
+en=Raw mouse input, no mouse acceleration or smoothing, and the pad camera speed.
+fr=Entrée souris brute, sans accélération ni lissage, et vitesse de caméra à la manette.
+it=Input diretto del mouse, senza accelerazione né smussamento, e velocità della telecamera col controller.
+de=Rohe Mauseingabe, keine Mausbeschleunigung oder -glättung und das Kameratempo am Gamepad.
+es=Entrada directa del ratón, sin aceleración ni suavizado, y velocidad de cámara con mando.
+nb=Rå museinndata, ingen museakselerasjon eller utjevning, og kamerafart for håndkontroll.
+nl=Directe muisinvoer, geen muisversnelling of -afvlakking, en de camerasnelheid van de controller.
+sv=Rå musinmatning, ingen musacceleration eller utjämning, och kamerafart för handkontroll.
+da=Rå museinput, ingen museacceleration eller -udjævning, og controllerens kamerahastighed.
+ru=Прямой ввод мыши без ускорения и сглаживания, а также скорость камеры на геймпаде.
+uk=Пряме введення миші без прискорення й згладжування, а також швидкість камери з геймпада.
+zh=原始鼠标输入，无鼠标加速或平滑，以及手柄镜头速度。
+
+en=ENABLE
+fr=ACTIVER
+it=ATTIVA
+de=AKTIVIEREN
+es=ACTIVAR
+nb=AKTIVER
+nl=INSCHAKELEN
+sv=AKTIVERA
+da=AKTIVÉR
+ru=ВКЛЮЧИТЬ
+uk=УВІМКНУТИ
+zh=启用
+
+en=Turns this mod's effect on.
+fr=Active l'effet de ce mod.
+it=Attiva l'effetto di questa mod.
+de=Schaltet die Mod ein.
+es=Activa el efecto de este mod.
+nb=Slår på effekten av modden.
+nl=Schakelt het effect van deze mod in.
+sv=Slår på moddens effekt.
+da=Slår moddens effekt til.
+ru=Включает эффект этого мода.
+uk=Вмикає дію цього моду.
+zh=开启此模组的效果。
+
+en=RAW MOUSE INPUT
+fr=ENTRÉE SOURIS BRUTE
+it=INPUT DIRETTO MOUSE
+de=ROHE MAUSEINGABE
+es=ENTRADA DIRECTA DEL RATÓN
+nb=RÅ MUSEINNDATA
+nl=DIRECTE MUISINVOER
+sv=RÅ MUSINMATNING
+da=RÅ MUSEINPUT
+ru=ПРЯМОЙ ВВОД МЫШИ
+uk=ПРЯМЕ ВВЕДЕННЯ МИШІ
+zh=原始鼠标输入
+
+en=Mouse look reads the mouse directly, nothing lost.
+fr=La visée lit la souris directement, sans perte.
+it=La visuale legge il mouse direttamente, senza perdite.
+de=Die Mausumsicht liest die Maus direkt, nichts geht verloren.
+es=La vista con ratón lee el ratón directamente, sin perder nada.
+nb=Musestyringen leser musen direkte, ingenting går tapt.
+nl=Rondkijken leest de muis direct uit, er gaat niets verloren.
+sv=Musstyrningen läser musen direkt, inget går förlorat.
+da=Kamerastyring med musen læser musen direkte, intet går tabt.
+ru=Обзор мышью читает мышь напрямую, без потерь.
+uk=Огляд мишею зчитує мишу напряму, без втрат.
+zh=鼠标视角直接读取鼠标输入，不丢失任何移动。
+
+en=NO MOUSE DECELERATION
+fr=SANS DÉCÉLÉRATION SOURIS
+it=SENZA DECELERAZIONE MOUSE
+de=KEINE MAUSABBREMSUNG
+es=SIN DECELERACIÓN DEL RATÓN
+nb=INGEN MUSENEDBREMSING
+nl=GEEN MUISVERTRAGING
+sv=INGEN MUSINBROMSNING
+da=INGEN MUSEDEACCELERATION
+ru=БЕЗ ЗАМЕДЛЕНИЯ МЫШИ
+uk=БЕЗ СПОВІЛЬНЕННЯ МИШІ
+zh=关闭鼠标减速
+
+en=Fast mouse moves turn as far as slow ones.
+fr=Un mouvement rapide de la souris tourne autant qu'un mouvement lent.
+it=I movimenti rapidi del mouse girano quanto quelli lenti.
+de=Schnelle Mausbewegungen drehen so weit wie langsame.
+es=Los movimientos rápidos del ratón giran lo mismo que los lentos.
+nb=Raske musebevegelser snur like langt som langsomme.
+nl=Snelle muisbewegingen draaien even ver als langzame.
+sv=Snabba musrörelser vrider lika långt som långsamma.
+da=Hurtige musebevægelser drejer lige så langt som langsomme.
+ru=Быстрое движение мыши поворачивает так же далеко, как медленное.
+uk=Швидкі рухи миші повертають так само далеко, як повільні.
+zh=快速移动鼠标与慢速移动的转动幅度相同。
+
+en=MOUSE SMOOTHING
+fr=LISSAGE SOURIS
+it=SMUSSAMENTO MOUSE
+de=MAUSGLÄTTUNG
+es=SUAVIZADO DEL RATÓN
+nb=MUSEUTJEVNING
+nl=MUISAFVLAKKING
+sv=MUSUTJÄMNING
+da=MUSEUDJÆVNING
+ru=СГЛАЖИВАНИЕ МЫШИ
+uk=ЗГЛАДЖУВАННЯ МИШІ
+zh=鼠标平滑
+
+en=Averages mouse look over 4 frames. Off feels direct.
+fr=Moyenne la visée sur 4 images. Désactivé, c'est plus direct.
+it=Media la visuale col mouse su 4 frame. Disattivato è più diretto.
+de=Mittelt die Mausumsicht über 4 Frames. Aus fühlt sich direkt an.
+es=Promedia la vista con ratón en 4 fotogramas. Desactivado se nota más directo.
+nb=Jevner ut musestyringen over 4 bilder. Av føles direkte.
+nl=Middelt rondkijken met de muis over 4 frames. Uit voelt direct.
+sv=Jämnar ut musstyrningen över 4 bildrutor. Av känns direkt.
+da=Udjævner kamerastyringen med musen over 4 billeder. Fra føles direkte.
+ru=Усредняет обзор мышью по 4 кадрам. Без него отклик прямее.
+uk=Усереднює рух миші за 4 кадри. Без нього відгук пряміший.
+zh=对 4 帧的鼠标视角取平均。关闭时手感更直接。
+
+en=PAD CAMERA SPEED
+fr=VITESSE CAMÉRA MANETTE
+it=VELOCITÀ TELECAMERA PAD
+de=PAD-KAMERATEMPO
+es=VELOCIDAD DE CÁMARA (MANDO)
+nb=KAMERAFART FOR HÅNDKONTROLL
+nl=CAMERASNELHEID CONTROLLER
+sv=KAMERAFART HANDKONTROLL
+da=CONTROLLER-KAMERAFART
+ru=СКОРОСТЬ КАМЕРЫ ГЕЙМПАДА
+uk=ШВИДКІСТЬ КАМЕРИ ГЕЙМПАДА
+zh=手柄镜头速度
+
+en=How fast the pad turns the camera. 1 = game speed.
+fr=Vitesse de rotation de la caméra à la manette. 1 = vitesse du jeu.
+it=Velocità con cui il controller ruota la telecamera. 1 = velocità del gioco.
+de=Wie schnell das Gamepad die Kamera dreht. 1 = Spieltempo.
+es=Velocidad con la que el mando gira la cámara. 1 = la del juego.
+nb=Hvor fort håndkontrollen snur kameraet. 1 = spillets fart.
+nl=Hoe snel de controller de camera draait. 1 = gamesnelheid.
+sv=Hur snabbt handkontrollen vrider kameran. 1 = spelets fart.
+da=Hvor hurtigt controlleren drejer kameraet. 1 = spillets hastighed.
+ru=Как быстро геймпад поворачивает камеру. 1 = как в игре.
+uk=Як швидко геймпад повертає камеру. 1 = як у грі.
+zh=手柄转动镜头的速度。1 = 游戏原速。
