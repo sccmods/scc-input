@@ -1,7 +1,9 @@
 // ConvictionInput - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
 //
-// Mouse and pad camera input. Retail 1.04 only, every site anchor-checked (a mismatch turns off that
-// feature alone); all left to another installed mod that does them (scc::DoneByOther).
+// Mouse and pad camera input. Retail 1.04 or Ubisoft Connect 2015 (addresses below are retail; the
+// Ubisoft Connect ones are in UseUbiAddresses), any other exe gets nothing. Every site anchor-checked
+// (a mismatch turns off that feature alone); all left to another installed mod that does them
+// (scc::DoneByOther).
 //
 //   RawInput         Relative mouse motion from WM_INPUT (RegisterRawInputDevices on the game
 //                    window, subclassed from the game thread), so no motion is lost between the
@@ -55,18 +57,14 @@ void LoadConfig() {
     if (g_cfg.padSpeed > 5.0f) g_cfg.padSpeed = 5.0f;
 }
 
-bool RetailExe() {
-    auto base = reinterpret_cast<const BYTE*>(GetModuleHandleA(nullptr));
-    if (reinterpret_cast<DWORD>(base) != 0x400000) return false;
-    __try {
-        auto nt = reinterpret_cast<const IMAGE_NT_HEADERS32*>(base + reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
-        return nt->FileHeader.TimeDateStamp == 0x4BF6EA5E && nt->OptionalHeader.SizeOfImage == 0x1121000;
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
-        return false;
-    }
+// A known exe build at 0x400000 (retail 1.04 or Ubisoft Connect 2015).
+bool KnownExe() {
+    return reinterpret_cast<DWORD>(GetModuleHandleA(nullptr)) == 0x400000 && scc::GameBuild() != scc::BUILD_UNKNOWN;
 }
 
-bool InExe(DWORD a) { return a >= 0x400000 && a < 0x400000 + 0x1121000; }
+bool InExe(DWORD a) {
+    return a >= 0x400000 && a < 0x400000 + (scc::GameBuild() == scc::BUILD_UBI2015 ? 0x1122000u : 0x1121000u);
+}
 
 // ---------------------------------------------------------------------------------------------
 // Byte patches (switched live)
@@ -86,11 +84,11 @@ struct Switch {
     int state;  // -1 unavailable, 0 game's bytes, 1 ours
 };
 
-const Site kAccel[] = {{0x5CF393, {0x76, 0x05}, {0x90, 0x90}, 2}, {0x5CF398, {0xEB, 0x08}, {0x90, 0x90}, 2},
-                       {0x5CF39D, {0x76, 0x03}, {0x90, 0x90}, 2}, {0x5CF3AD, {0x77, 0x0D}, {0x90, 0x90}, 2},
-                       {0x5CF3B2, {0x76, 0x05}, {0x90, 0x90}, 2}};
-const Site kSmooth[] = {{0x5CDE20, {0x0F, 0x85, 0xA2, 0x00, 0x00, 0x00}, {0xE9, 0xA3, 0x00, 0x00, 0x00, 0x90}, 6}};
-const Site kRawGate[] = {{0x8F29CF, {0x74}, {0xEB}, 1}};
+Site kAccel[] = {{0x5CF393, {0x76, 0x05}, {0x90, 0x90}, 2}, {0x5CF398, {0xEB, 0x08}, {0x90, 0x90}, 2},
+                 {0x5CF39D, {0x76, 0x03}, {0x90, 0x90}, 2}, {0x5CF3AD, {0x77, 0x0D}, {0x90, 0x90}, 2},
+                 {0x5CF3B2, {0x76, 0x05}, {0x90, 0x90}, 2}};
+Site kSmooth[] = {{0x5CDE20, {0x0F, 0x85, 0xA2, 0x00, 0x00, 0x00}, {0xE9, 0xA3, 0x00, 0x00, 0x00, 0x90}, 6}};
+Site kRawGate[] = {{0x8F29CF, {0x74}, {0xEB}, 1}};
 
 Switch g_accel = {"NoNegativeAccel", kAccel, 5, {0x5CF393, 0x5CF3AD},
                   {"76 05 0F 28 D9 EB 08 0F 2F DA", "77 0D 0F 2F C2 76 05 0F 28 CA EB 03 0F 28 C8 0F 57 C0"}, -1};
@@ -154,8 +152,9 @@ bool g_padHooked = false;
 // ---------------------------------------------------------------------------------------------
 // Raw mouse
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_Client = 0x10EA814, SLOT_Pump = 0xA0, FN_Pump = 0x8EF18C;
-constexpr DWORD FN_IsCapturing = 0x8F002F, VT_Viewport = 0x10EAB3C, SLOT_CauseInput = 0x78;
+DWORD VT_Client = 0x10EA814, FN_Pump = 0x8EF18C;
+DWORD FN_IsCapturing = 0x8F002F, VT_Viewport = 0x10EAB3C, FN_CauseInput = 0x8498A4;
+constexpr DWORD SLOT_Pump = 0xA0, SLOT_CauseInput = 0x78;
 constexpr int IK_MouseX = 0xE4, IK_MouseY = 0xE5, IST_Axis = 4;
 
 using PumpFn = int(__fastcall*)(BYTE*, void*);
@@ -246,6 +245,27 @@ int __fastcall Hook_Pump(BYTE* client, void* edx) {
 // Install / apply
 // ---------------------------------------------------------------------------------------------
 bool g_installed = false;
+DWORD g_padAnchor = 0x5CD94C, g_padAt = 0x5CD967;  // camera input read, the 7 bytes replaced
+
+// Ubisoft Connect 2015: same code and anchors at other addresses.
+void UseUbiAddresses() {
+    static const DWORD kAccelUbi[] = {0x5CF525, 0x5CF52A, 0x5CF52F, 0x5CF53F, 0x5CF544};
+    for (int i = 0; i < 5; ++i) kAccel[i].va = kAccelUbi[i];
+    g_accel.anchorVa[0] = 0x5CF525;
+    g_accel.anchorVa[1] = 0x5CF53F;
+    kSmooth[0].va = 0x5CDFB2;
+    g_smooth.anchorVa[0] = 0x5CDFAB;
+    kRawGate[0].va = 0x8F2FD6;
+    g_rawGate.anchorVa[0] = 0x8F2FCD;
+    g_padAnchor = 0x5CDADE;
+    g_padAt = 0x5CDAF9;
+    g_padRet = 0x5CDB00;
+    VT_Client = 0x10EA7EC;
+    FN_Pump = 0x8EF78D;
+    FN_IsCapturing = 0x8F0636;
+    VT_Viewport = 0x10EAB14;
+    FN_CauseInput = 0x849A9D;
+}
 
 void Apply() {
     if (!g_installed) return;
@@ -259,31 +279,33 @@ void Apply() {
 const char* St(int state) { return state < 0 ? "MISMATCH" : "ok"; }
 
 void Install() {
-    if (!RetailExe()) {
-        Log("Not retail 1.04: nothing installed");
+    if (!KnownExe()) {
+        Log("Unknown game build: nothing installed");
         return;
     }
+    Log("Game build: %s", scc::BuildName(scc::GameBuild()));
     if (const char* other = scc::DoneByOther(scc::Job::Input)) {
         Log("%s does this: left to it, nothing installed", other);
         return;
     }
+    if (scc::GameBuild() == scc::BUILD_UBI2015) UseUbiAddresses();
     scc::PatchLock lock;
     CheckSwitch(g_accel);
     CheckSwitch(g_smooth);
     CheckSwitch(g_rawGate);
     // Pad camera speed
-    if (scc::CheckBytes(0x5CD94C, "8B 4E 28 8B 01 57 8D 5E 30 53 8D 96 28 04 00 00 52 8D 96 24 04 00 00 52 FF 50 7C "
-                                  "8B 0B F3 0F 10 46 60")) {
+    if (scc::CheckBytes(g_padAnchor, "8B 4E 28 8B 01 57 8D 5E 30 53 8D 96 28 04 00 00 52 8D 96 24 04 00 00 52 FF 50 7C "
+                                     "8B 0B F3 0F 10 46 60")) {
         BYTE b[7] = {0xE9, 0, 0, 0, 0, 0x90, 0x90};
-        *reinterpret_cast<DWORD*>(b + 1) = reinterpret_cast<DWORD>(&Stub_Pad) - (0x5CD967 + 5);
-        g_padHooked = scc::WriteCodeAtomic(0x5CD967, b, 7);
+        *reinterpret_cast<DWORD*>(b + 1) = reinterpret_cast<DWORD>(&Stub_Pad) - (g_padAt + 5);
+        g_padHooked = scc::WriteCodeAtomic(g_padAt, b, 7);
     }
     // PumpMessages: the expected function, or another plugin's wrapper (chained)
     DWORD cur = reinterpret_cast<const DWORD*>(VT_Client)[SLOT_Pump / 4];
     bool pumpOk = cur == FN_Pump ? scc::CheckBytes(FN_Pump, "55 8B EC 83 EC 20 53 56 8B 35 ? ? ? ? 57 33 FF 33 DB 89 7D FC 43")
                                  : !InExe(cur);
     pumpOk = pumpOk && scc::CheckBytes(FN_IsCapturing, "56 8B F1 8B 4E 7C 85 C9 74 1C") &&
-             reinterpret_cast<const DWORD*>(VT_Viewport)[SLOT_CauseInput / 4] == 0x8498A4;
+             reinterpret_cast<const DWORD*>(VT_Viewport)[SLOT_CauseInput / 4] == FN_CauseInput;
     if (pumpOk && g_rawGate.state == 0) {
         g_origPump = reinterpret_cast<PumpFn>(cur);
         g_pumpHooked = scc::PatchSlot(VT_Client, SLOT_Pump, reinterpret_cast<void*>(&Hook_Pump));
