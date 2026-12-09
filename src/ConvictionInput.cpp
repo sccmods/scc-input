@@ -2,8 +2,7 @@
 //
 // Mouse and pad camera input. Retail 1.04 or Ubisoft Connect 2015 (addresses below are retail; the
 // Ubisoft Connect ones are in UseUbiAddresses), any other exe gets nothing. Every site anchor-checked
-// (a mismatch turns off that feature alone); all left to another installed mod that does them
-// (scc::DoneByOther).
+// (a mismatch turns off that feature alone).
 //
 //   RawInput         Relative mouse motion from WM_INPUT (RegisterRawInputDevices on the game
 //                    window, subclassed from the game thread), so no motion is lost between the
@@ -284,10 +283,6 @@ void Install() {
         return;
     }
     Log("Game build: %s", scc::BuildName(scc::GameBuild()));
-    if (const char* other = scc::DoneByOther(scc::Job::Input)) {
-        Log("%s does this: left to it, nothing installed", other);
-        return;
-    }
     if (scc::GameBuild() == scc::BUILD_UBI2015) UseUbiAddresses();
     scc::PatchLock lock;
     CheckSwitch(g_accel);
