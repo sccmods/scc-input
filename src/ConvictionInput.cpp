@@ -62,7 +62,7 @@ bool KnownExe() {
 }
 
 bool InExe(DWORD a) {
-    return a >= 0x400000 && a < 0x400000 + (scc::GameBuild() == scc::BUILD_UBI2015 ? 0x1122000u : 0x1121000u);
+    return a >= 0x400000 && a < 0x400000 + scc::GameImageSize();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -248,22 +248,22 @@ DWORD g_padAnchor = 0x5CD94C, g_padAt = 0x5CD967;  // camera input read, the 7 b
 
 // Ubisoft Connect 2015: same code and anchors at other addresses.
 void UseUbiAddresses() {
-    static const DWORD kAccelUbi[] = {0x5CF525, 0x5CF52A, 0x5CF52F, 0x5CF53F, 0x5CF544};
+    static const DWORD kAccelUbi[] = {scc::VA(0, 0x5CF525), scc::VA(0, 0x5CF52A), scc::VA(0, 0x5CF52F), scc::VA(0, 0x5CF53F), scc::VA(0, 0x5CF544)};
     for (int i = 0; i < 5; ++i) kAccel[i].va = kAccelUbi[i];
-    g_accel.anchorVa[0] = 0x5CF525;
-    g_accel.anchorVa[1] = 0x5CF53F;
-    kSmooth[0].va = 0x5CDFB2;
-    g_smooth.anchorVa[0] = 0x5CDFAB;
-    kRawGate[0].va = 0x8F2FD6;
-    g_rawGate.anchorVa[0] = 0x8F2FCD;
-    g_padAnchor = 0x5CDADE;
-    g_padAt = 0x5CDAF9;
-    g_padRet = 0x5CDB00;
-    VT_Client = 0x10EA7EC;
-    FN_Pump = 0x8EF78D;
-    FN_IsCapturing = 0x8F0636;
-    VT_Viewport = 0x10EAB14;
-    FN_CauseInput = 0x849A9D;
+    g_accel.anchorVa[0] = scc::VA(0, 0x5CF525);
+    g_accel.anchorVa[1] = scc::VA(0, 0x5CF53F);
+    kSmooth[0].va = scc::VA(0, 0x5CDFB2);
+    g_smooth.anchorVa[0] = scc::VA(0, 0x5CDFAB);
+    kRawGate[0].va = scc::VA(0, 0x8F2FD6);
+    g_rawGate.anchorVa[0] = scc::VA(0, 0x8F2FCD);
+    g_padAnchor = scc::VA(0, 0x5CDADE);
+    g_padAt = scc::VA(0, 0x5CDAF9);
+    g_padRet = scc::VA(0, 0x5CDB00);
+    VT_Client = scc::VA(0, 0x10EA7EC);
+    FN_Pump = scc::VA(0, 0x8EF78D);
+    FN_IsCapturing = scc::VA(0, 0x8F0636);
+    VT_Viewport = scc::VA(0, 0x10EAB14);
+    FN_CauseInput = scc::VA(0, 0x849A9D);
 }
 
 void Apply() {
@@ -283,7 +283,7 @@ void Install() {
         return;
     }
     Log("Game build: %s", scc::BuildName(scc::GameBuild()));
-    if (scc::GameBuild() == scc::BUILD_UBI2015) UseUbiAddresses();
+    if (scc::UbiLayout()) UseUbiAddresses();
     scc::PatchLock lock;
     CheckSwitch(g_accel);
     CheckSwitch(g_smooth);
